@@ -55,11 +55,7 @@ let package = Package(
             branch: "main",
             traits: ["Memory"]
         ),
-        .package(
-            url: "https://github.com/rule-codes/memory-allocation",
-            branch: "main",
-            traits: ["MemorySmall", "MemoryAllocatorArena", "MemoryInline"]
-        ),
+        .package(url: "https://github.com/rule-codes/memory", branch: "main", traits: ["MemorySmall", "MemoryAllocatorArena", "MemoryInline"]),
     ],
     targets: [
         .target(
@@ -78,16 +74,16 @@ let package = Package(
                 ),
                 .product(
                     name: "Memory Allocator",
-                    package: "memory-allocation"
+                    package: "memory"
                 ),
                 .product(
                     name: "Memory Allocator Protocol",
-                    package: "memory-allocation"
+                    package: "memory"
                 ),
                 .product(name: "Index", package: "index"),
                 .product(name: "Ordinal", package: "ordinal"),
                 .product(name: "Tagged", package: "tagged"),
-                .product(name: "Memory Small", package: "memory-allocation"),
+                .product(name: "Memory Small", package: "memory"),
             ]
         ),
         .target(
