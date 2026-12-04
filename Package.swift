@@ -15,15 +15,7 @@ let package = Package(
         .library(
             name: "Stack",
             targets: ["Stack"]
-        ),
-        .library(
-            name: "Stack Standard Library Integration",
-            targets: ["Stack Standard Library Integration"]
-        ),
-        .library(
-            name: "Stack Apple Foundation Integration",
-            targets: ["Stack Apple Foundation Integration"]
-        ),
+        )
     ],
     dependencies: [
         .package(
@@ -64,17 +56,6 @@ let package = Package(
                 .product(name: "Ordinal", package: "ordinal"),
                 .product(name: "Tagged", package: "tagged"),
                 .product(name: "Memory Small", package: "memory"),
-            ]
-        ),
-        .target(
-            name: "Stack Standard Library Integration",
-            dependencies: [.target(name: "Stack")]
-        ),
-        .target(
-            name: "Stack Apple Foundation Integration",
-            dependencies: [
-                .target(name: "Stack"),
-                .target(name: "Stack Standard Library Integration"),
             ]
         ),
         .testTarget(
