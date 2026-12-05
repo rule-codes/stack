@@ -1,6 +1,6 @@
 public import Buffer
 public import Buffer_Linear
-public import Memory_Allocator
+public import Memory
 public import Memory_Small
 public import Storage
 
