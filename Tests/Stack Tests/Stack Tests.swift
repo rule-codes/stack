@@ -99,7 +99,7 @@ extension `Stack Tests`.Unit {
     @Test
     func `growth past the initial capacity preserves LIFO order`() {
         var s = Stack<Int>(minimumCapacity: Tagged<Int, Cardinal>(2 as UInt))
-        (1...64).forEach { s.push($0) }
+        for element in 1...64 { s.push(element) }
         let count = s.count
         #expect(count == Tagged<Int, Cardinal>(64 as UInt))
         var expected = 64
