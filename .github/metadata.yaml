@@ -1,8 +1,0 @@
-description: "Stack — a dynamically-growing LIFO stack for move-only and copyable elements (O(1) amortized push/pop), with a fixed-capacity Stack.Bounded variant."
-topics:
-  - molecules
-  - stack
-homepage: "https://rule.codes"
-readme:
-  family: E
-class: atom
