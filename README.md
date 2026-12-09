@@ -1,6 +1,6 @@
 # stack
 
-Use this package when your task needs last-in-first-out storage, including for `~Copyable` elements: push, read the top, pop. Start from `Stack<E>`, which grows without limit, or `Stack<E>.Bounded` when the number of elements must never exceed a capacity fixed at creation. If you need indexed access, use swift-array; if you need first-in-first-out order, use swift-queue-linked.
+Use this package when your task needs last-in-first-out storage, including for `~Copyable` elements: push, read the top, pop. Start from `Stack<E>`, which grows without limit, or `Stack<E>.Bounded` when the number of elements must never exceed a capacity fixed at creation. If you need indexed access, use array; if you need first-in-first-out order, use swift-queue-linked.
 
 ## Laws
 
