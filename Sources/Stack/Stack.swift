@@ -59,13 +59,13 @@ extension __Stack where S: ~Copyable, S: __StackColumnProtocol {
 
         _read {
             precondition(!isEmpty)
-            yield column[slot(Int(clamping: count.underlying.rawValue) - 1)]
+            yield column[slot(Int(clamping: count) - 1)]
         }
     }
 
     @inlinable
     public mutating func pop() -> S.Element? {
-        let n = Int(clamping: count.underlying.rawValue)
+        let n = Int(clamping: count)
         if n == 0 { return nil }
         return column.move(at: slot(n - 1))
     }
