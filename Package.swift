@@ -15,7 +15,12 @@ let package = Package(
         .library(
             name: "Stack",
             targets: ["Stack"]
-        )
+        ),
+        .library(name: "Stack Atomic", targets: ["Stack Atomic"]),
+        .library(name: "Stack Test Support", targets: ["Stack Test Support"]),
+    ],
+    traits: [
+        .trait(name: "Atomic", description: "Stack Atomic: a lock-free stack with a take-all, over CPU")
     ],
     dependencies: [
         .package(
@@ -34,6 +39,7 @@ let package = Package(
             url: "https://github.com/rule-codes/tagged",
             branch: "main"
         ),
+        .package(url: "https://github.com/rule-codes/cpu", branch: "main"),
         .package(url: "https://github.com/rule-codes/buffer", branch: "main", traits: ["Linear"]),
         .package(
             url: "https://github.com/rule-codes/storage",
@@ -64,6 +70,28 @@ let package = Package(
                 .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "Storage", package: "storage"),
                 .product(name: "Tagged", package: "tagged"),
+            ]
+        ),
+        .target(
+            name: "Stack Atomic",
+            dependencies: [
+                .target(name: "Stack"),
+                .product(name: "CPU", package: "cpu"),
+            ]
+        ),
+        .target(
+            name: "Stack Test Support",
+            dependencies: [
+                .target(name: "Stack Atomic")
+            ],
+            path: "Tests/Support"
+        ),
+        .testTarget(
+            name: "Stack Atomic Tests",
+            dependencies: [
+                .target(name: "Stack"),
+                .target(name: "Stack Atomic"),
+                .target(name: "Stack Test Support"),
             ]
         ),
     ],
