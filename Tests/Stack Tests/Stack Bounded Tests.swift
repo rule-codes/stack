@@ -54,7 +54,7 @@ extension `Stack.Bounded Tests`.Unit {
 }
 
 extension `Stack.Bounded Tests`.`Edge Case` {
-    @Test
+    @Test(.timeLimit(.minutes(1)))
     func `top on an empty bounded stack stops at its precondition`() async {
         await #expect(processExitsWith: .failure) {
             let s = Stack<Int>.Bounded(capacity: Tagged<Int, Cardinal>(2 as UInt))
