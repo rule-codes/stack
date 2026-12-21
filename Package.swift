@@ -76,7 +76,7 @@ let package = Package(
             name: "Stack Atomic",
             dependencies: [
                 .target(name: "Stack"),
-                .product(name: "CPU", package: "cpu"),
+                .product(name: "CPU", package: "cpu", condition: .when(traits: ["Atomic"])),
             ]
         ),
         .target(
