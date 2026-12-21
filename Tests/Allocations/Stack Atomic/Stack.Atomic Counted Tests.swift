@@ -89,5 +89,28 @@
                 Benchmark.consume(held.stack.close())
             }
         }
+
+        @Test
+        func `__StackAtomic.Chain.isEmpty by hand`() {
+            let held = Held()
+            let first = Link.first
+            Self.record("__StackAtomic.Chain.isEmpty", expected: 0) {
+                Benchmark.consume(held.stack.push(first))
+                var chain = held.stack.take()
+                Benchmark.consume(chain.isEmpty)
+                while let link = chain.next() { Benchmark.consume(link.word) }
+            }
+        }
+
+        @Test
+        func `__StackAtomic.Chain.next() by hand`() {
+            let held = Held()
+            let first = Link.first
+            Self.record("__StackAtomic.Chain.next()", expected: 0) {
+                Benchmark.consume(held.stack.push(first))
+                var chain = held.stack.take()
+                Benchmark.consume(chain.next()?.word)
+            }
+        }
     }
 #endif
