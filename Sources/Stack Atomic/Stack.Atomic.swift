@@ -27,7 +27,7 @@
         @inlinable
         public func push(_ element: Element) -> Push {
             let word = element.word
-            precondition(word > Self._closed && word & 3 == 0, "an element's word is a multiple of four, and not zero")
+            precondition(word > Self._closed && word & 3 == 0)
             var head = _word.value.load(ordering: .relaxed)
             while head != Self._closed {
                 element.link = head == Self._parked ? 0 : head
