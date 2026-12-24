@@ -10,7 +10,7 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 
 - `.package(url: "https://github.com/rule-codes/stack", branch: "main")`
 - `.product(name: "Stack", package: "stack")`
-- `.product(name: "Stack Atomic", package: "stack")`
+- `.product(name: "Stack Atomic", package: "stack")`, which needs `traits: ["Atomic"]` on the `.package` line
 - `.product(name: "Stack Test Support", package: "stack")`
 
 ## Products
