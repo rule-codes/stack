@@ -43,7 +43,7 @@
         @Test
         func `__Stack.push(_:) by hand`() {
             var stack = Stack::Stack<Swift.Int>(minimumCapacity: Self.capacity)
-            Self.record("__Stack.push(_: E)", expected: 0) {
+            Self.record("__Stack.push(_: E) where Resource: Memory.Growable, S == Buffer<Storage<Memory.Allocator<Resource>>.Contiguous<E>>.Linear", expected: 0) {
                 stack.push(Self.element)
             }
             Benchmark.consume(stack.count)
@@ -52,7 +52,7 @@
         @Test
         func `__Stack.push(_:) of a bounded stack by hand`() {
             var stack = Stack::Stack<Swift.Int>.Bounded(capacity: Self.capacity)
-            Self.record("__Stack.push(_: E)", expected: 0) {
+            Self.record("__Stack.push(_: E) where S == Buffer<Storage<Memory.Allocator<Memory.Small<0>>>.Contiguous<E>>.Linear.Bounded", expected: 0) {
                 Benchmark.consume(Swift.Result { () throws(Stack::Stack<Swift.Int>.Bounded.Error) in try stack.push(Self.element) })
             }
             Benchmark.consume(stack.count)
