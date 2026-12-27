@@ -26,67 +26,59 @@
 
         @inlinable
         public func push(_ element: Element) -> Push {
-            let word = element.word
-            precondition(word > Self._closed && word & 3 == 0)
+            let word = element.word.bits
             var head = _word.value.load(ordering: .relaxed)
-            while head != Self._closed {
+            var pushed = false
+            while !pushed, head != Self._closed {
                 element.link = head == Self._parked ? 0 : head
-                let (exchanged, original) = _word.value.weakCompareExchange(
+                (pushed, head) = _word.value.weakCompareExchange(
                     expected: head,
                     desired: word,
                     successOrdering: .releasing,
                     failureOrdering: .relaxed
                 )
-                if exchanged { return head == Self._parked ? .wake : .added }
-                head = original
             }
-            return .closed
+            guard pushed else { return .closed }
+            return head == Self._parked ? .wake : .added
         }
 
         @inlinable
         public func take() -> Chain {
             var head = _word.value.load(ordering: .relaxed)
-            while head > Self._closed {
-                let (exchanged, original) = _word.value.weakCompareExchange(
+            var taken = false
+            while !taken, head > Self._closed {
+                (taken, head) = _word.value.weakCompareExchange(
                     expected: head,
                     desired: 0,
                     successOrdering: .acquiring,
                     failureOrdering: .relaxed
                 )
-                if exchanged { return Chain(_latest: head) }
-                head = original
             }
-            return Chain(_latest: 0)
+            return Chain(_latest: taken ? head : 0)
         }
 
         @inlinable
         public func park() -> Bool {
-            var head = _word.value.load(ordering: .relaxed)
-            while head == 0 {
-                let (exchanged, original) = _word.value.weakCompareExchange(
-                    expected: 0,
-                    desired: Self._parked,
-                    successOrdering: .acquiringAndReleasing,
-                    failureOrdering: .relaxed
-                )
-                if exchanged { return true }
-                head = original
-            }
-            return head == Self._parked
+            let (exchanged, original) = _word.value.compareExchange(
+                expected: 0,
+                desired: Self._parked,
+                successOrdering: .acquiringAndReleasing,
+                failureOrdering: .relaxed
+            )
+            return exchanged || original == Self._parked
         }
 
         @inlinable
         public func close() -> Bool {
             var head = _word.value.load(ordering: .relaxed)
             while head < Self._closed {
-                let (exchanged, original) = _word.value.weakCompareExchange(
-                    expected: head,
-                    desired: Self._closed,
-                    successOrdering: .acquiringAndReleasing,
-                    failureOrdering: .relaxed
-                )
-                if exchanged { return true }
-                head = original
+                head =
+                    _word.value.compareExchange(
+                        expected: head,
+                        desired: Self._closed,
+                        successOrdering: .acquiringAndReleasing,
+                        failureOrdering: .relaxed
+                    ).original
             }
             return head == Self._closed
         }

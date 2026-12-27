@@ -13,12 +13,12 @@
     }
 
     private struct Node: __StackAtomicLinkProtocol, Sendable {
-        let word: UInt
+        let word: __StackAtomic<Node>.Word
     }
 
     extension Node {
         private var cell: UnsafeMutablePointer<Cell> {
-            guard let cell = unsafe UnsafeMutablePointer<Cell>(bitPattern: word) else {
+            guard let cell = unsafe UnsafeMutablePointer<Cell>(bitPattern: word.bits) else {
                 preconditionFailure("a node's word is the address of its cell")
             }
             return unsafe cell
@@ -54,7 +54,10 @@
 
     extension Cells {
         subscript(sequence: Int) -> Node {
-            Node(word: base + UInt(sequence * MemoryLayout<Cell>.stride))
+            guard let word = Stack<Node>.Atomic.Word(base + UInt(sequence * MemoryLayout<Cell>.stride)) else {
+                preconditionFailure("a cell is aligned to eight bytes")
+            }
+            return Node(word: word)
         }
     }
 
@@ -182,6 +185,13 @@
     }
 
     extension `Stack.Atomic Tests`.`Edge Case` {
+        @Test
+        func `a word is no zero and leaves its low two bits free`() {
+            #expect((0...8).filter { Stack<Node>.Atomic.Word($0) != nil } == [4, 8])
+            #expect(Stack<Node>.Atomic.Word(UInt.max) == nil)
+            #expect(Stack<Node>.Atomic.Word(UInt.max - 3)?.bits == UInt.max - 3)
+        }
+
         @Test
         func `park and close fail while an element waits, and succeed after the take`() {
             let cells = Cells(producer: 0, count: 1)

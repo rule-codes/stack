@@ -2,9 +2,9 @@
     @_documentation(visibility: public)
     public protocol __StackAtomicLinkProtocol {
 
-        init(word: UInt)
+        init(word: __StackAtomic<Self>.Word)
 
-        var word: UInt { get }
+        var word: __StackAtomic<Self>.Word { get }
 
         var link: UInt { get nonmutating set }
     }

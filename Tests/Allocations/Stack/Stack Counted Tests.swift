@@ -6,10 +6,8 @@
     import Testing
 
     extension Allocations {
-        // WHY: set once and never mutated; the optimizer cannot fold the counted call.
-        nonisolated(unsafe) static let capacity = Tagged<Swift.Int, Cardinal>(8 as Swift.UInt)
-        // WHY: set once and never mutated; the optimizer cannot fold the counted call.
-        nonisolated(unsafe) static let element: Swift.Int = 7
+        static let capacity = Tagged<Swift.Int, Cardinal>(8 as Swift.UInt)
+        static let element: Swift.Int = 7
 
         static func filled() -> Stack::Stack<Swift.Int> {
             var stack = Stack::Stack<Swift.Int>(minimumCapacity: Self.capacity)
@@ -87,6 +85,14 @@
             let stack = Self.filled()
             Self.record("__Stack.top", expected: 0) {
                 Benchmark.consume(stack.top)
+            }
+        }
+
+        @Test
+        func `__Stack.peek(_:) by hand`() {
+            let stack = Self.filled()
+            Self.record("__Stack.peek(_:)", expected: 0) {
+                Benchmark.consume(stack.peek { $0 })
             }
         }
 

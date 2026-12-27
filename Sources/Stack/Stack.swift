@@ -36,25 +36,27 @@ extension __Stack where S: ~Copyable, S: __StackColumnProtocol {
     public var isEmpty: Bool { column.isEmpty }
 
     @inlinable
-    package func slot(_ k: Int) -> Index<S.Element> {
-        Index(Ordinal(UInt(k)))
+    package var last: Index<S.Element> {
+        count.subtract.saturating(.one).map(Ordinal.init)
     }
 
     @inlinable
-    public var top: S.Element {
-
-        _read {
-            precondition(!isEmpty)
-            yield column[slot(Int(clamping: count) - 1)]
-        }
+    public func peek<R: ~Copyable>(_ body: (borrowing S.Element) -> R) -> R? {
+        guard !isEmpty else { return nil }
+        return body(column[last])
     }
 
     @inlinable
     public mutating func pop() -> S.Element? {
-        let n = Int(clamping: count)
-        if n == 0 { return nil }
-        return column.move(at: slot(n - 1))
+        guard !isEmpty else { return nil }
+        return column.move(at: last)
     }
+}
+
+extension __Stack where S: ~Copyable, S: __StackColumnProtocol, S.Element: Copyable {
+
+    @inlinable
+    public var top: S.Element? { peek { $0 } }
 }
 
 extension __Stack where S: ~Copyable {

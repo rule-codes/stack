@@ -86,7 +86,7 @@ extension `Stack Tests`.Unit {
         s.push(Token(5))
         s.push(Token(1))
         s.push(Token(3))
-        let peeked = s.top.id
+        let peeked = s.peek { $0.id }
         #expect(peeked == 3)
 
         var ids: [Int] = []
@@ -111,11 +111,14 @@ extension `Stack Tests`.Unit {
 }
 
 extension `Stack Tests`.`Edge Case` {
-    @Test(.timeLimit(.minutes(1)))
-    func `top on an empty stack stops at its precondition`() async {
-        await #expect(processExitsWith: .failure) {
-            let s = Stack<Int>()
-            _ = s.top
-        }
+    @Test
+    func `an empty stack has no top, and peek does not call its closure`() {
+        let s = Stack<Int>()
+        var called = false
+        let peeked: Void? = s.peek { _ in called = true }
+        let top = s.top
+        #expect(top == nil)
+        #expect(peeked == nil)
+        #expect(!called)
     }
 }

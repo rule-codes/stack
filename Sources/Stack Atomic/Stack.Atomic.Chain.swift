@@ -11,7 +11,7 @@
                 var earlier: UInt = 0
                 var current = word
                 while current != 0 {
-                    let element = Element(word: current)
+                    let element = Element(word: __StackAtomic.Word(_linked: current))
                     let later = element.link
                     element.link = earlier
                     earlier = current
@@ -32,7 +32,7 @@
         @inlinable
         public mutating func next() -> Element? {
             if _first == 0 { return nil }
-            let element = Element(word: _first)
+            let element = Element(word: __StackAtomic.Word(_linked: _first))
             _first = element.link
             return element
         }
