@@ -40,6 +40,7 @@ let package = Package(
             branch: "main"
         ),
         .package(url: "https://github.com/rule-codes/cpu", branch: "main"),
+        .package(url: "https://github.com/rule-codes/random", branch: "main"),
         .package(url: "https://github.com/rule-codes/buffer", branch: "main", traits: ["Linear"]),
         .package(
             url: "https://github.com/rule-codes/storage",
@@ -70,6 +71,7 @@ let package = Package(
                 .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "Storage", package: "storage"),
                 .product(name: "Tagged", package: "tagged"),
+                .product(name: "Random", package: "random"),
             ]
         ),
         .target(
