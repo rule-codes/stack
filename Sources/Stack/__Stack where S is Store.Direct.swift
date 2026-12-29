@@ -1,10 +1,8 @@
 public import Buffer
 public import Buffer_Linear
-public import Cardinal
 public import Memory
 public import Memory_Small
 public import Storage
-public import Tagged
 
 extension __Stack where S: Store.Direct, S: ~Copyable {
 
@@ -14,7 +12,7 @@ extension __Stack where S: Store.Direct, S: ~Copyable {
 extension __Stack where S: ~Copyable {
 
     @inlinable
-    public init<E: ~Copyable>(capacity: Tagged<E, Cardinal>)
+    public init<E: ~Copyable>(capacity: Storage<Memory.Allocator<Memory.Small<0>>>.Contiguous<E>.Capacity)
     where S == Buffer<Storage<Memory.Allocator<Memory.Small<0>>>.Contiguous<E>>.Linear.Bounded {
         self.init(column: S(minimumCapacity: capacity))
     }

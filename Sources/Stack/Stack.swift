@@ -63,7 +63,7 @@ extension __Stack where S: ~Copyable {
 
     @inlinable
     public init<E: ~Copyable, Resource: Memory.Growable & ~Copyable>(
-        minimumCapacity: Tagged<E, Cardinal>
+        minimumCapacity: Storage<Memory.Allocator<Resource>>.Contiguous<E>.Capacity
     ) where S == Buffer<Storage<Memory.Allocator<Resource>>.Contiguous<E>>.Linear {
         self.init(column: S(minimumCapacity: minimumCapacity))
     }
@@ -71,7 +71,7 @@ extension __Stack where S: ~Copyable {
     @inlinable
     public init<E: ~Copyable, Resource: Memory.Growable & ~Copyable>()
     where S == Buffer<Storage<Memory.Allocator<Resource>>.Contiguous<E>>.Linear {
-        self.init(minimumCapacity: Tagged<E, Cardinal>(4 as UInt))
+        self.init(minimumCapacity: .init(clamping: Tagged<E, Cardinal>(4 as UInt)))
     }
 
     @inlinable

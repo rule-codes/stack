@@ -14,7 +14,7 @@ struct `Stack.Bounded Tests` {
 extension `Stack.Bounded Tests`.Unit {
     @Test
     func `push up to capacity, then push throws Error.full (rejected element destroyed)`() throws {
-        var s = Stack<Int>.Bounded(capacity: Tagged<Int, Cardinal>(3 as UInt))
+        var s = Stack<Int>.Bounded(capacity: .init(clamping: Tagged<Int, Cardinal>(3 as UInt)))
         try s.push(1)
         try s.push(2)
         try s.push(3)
@@ -39,7 +39,7 @@ extension `Stack.Bounded Tests`.Unit {
 
     @Test
     func `bounded pop yields LIFO order and drains to nil`() throws {
-        var s = Stack<Int>.Bounded(capacity: Tagged<Int, Cardinal>(4 as UInt))
+        var s = Stack<Int>.Bounded(capacity: .init(clamping: Tagged<Int, Cardinal>(4 as UInt)))
         try s.push(10)
         try s.push(20)
         try s.push(30)
@@ -56,7 +56,7 @@ extension `Stack.Bounded Tests`.Unit {
 extension `Stack.Bounded Tests`.`Edge Case` {
     @Test
     func `an empty bounded stack has no top`() {
-        let s = Stack<Int>.Bounded(capacity: Tagged<Int, Cardinal>(2 as UInt))
+        let s = Stack<Int>.Bounded(capacity: .init(clamping: Tagged<Int, Cardinal>(2 as UInt)))
         let top = s.top
         #expect(top == nil)
     }

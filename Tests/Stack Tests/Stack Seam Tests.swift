@@ -16,7 +16,7 @@ extension `Stack Tests`.Integration {
 
     @Test
     func `bounded Stack column round-trips through the generic seam`() throws {
-        var original = Stack<Int>.Bounded(capacity: Tagged<Int, Cardinal>(4 as UInt))
+        var original = Stack<Int>.Bounded(capacity: .init(clamping: Tagged<Int, Cardinal>(4 as UInt)))
         try original.push(11)
         let column = original.take()
         var roundTripped = Stack<Int>.Bounded(column: column)
