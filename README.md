@@ -4,7 +4,7 @@ Use this package when your task needs last-in-first-out storage, including for ~
 
 Class: atom.
 
-Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €2,000 a year.
 
 ## Install
 
@@ -58,6 +58,7 @@ Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; t
 - `__StackAtomic` (struct)
 - `__StackAtomic.Chain` (struct)
 - `__StackAtomic.Push` (enum)
+- `__StackAtomic.Word` (struct)
 - `__StackAtomicLinkProtocol` (protocol)
 
 ### Stack_Test_Support
