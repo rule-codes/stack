@@ -5,7 +5,7 @@ import Tagged
 import Testing
 
 @Suite
-struct `Stack capacity` {
+struct `Stack Capacity Tests` {
     @Test
     func `both inits refuse a capacity whose bytes do not fit`() {
         #expect(throws: (any Swift.Error).self) { _ = try Stack<Int>(minimumCapacity: .init(Tagged<Int, Cardinal>(UInt.max))).count }
