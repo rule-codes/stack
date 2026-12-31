@@ -2,7 +2,7 @@
     extension __StackAtomic {
 
         @frozen
-        public enum Push: Sendable, Equatable {
+        public enum Push: Equatable {
 
             case added
 

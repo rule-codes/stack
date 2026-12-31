@@ -2,7 +2,7 @@
     extension __StackAtomic {
 
         @frozen
-        public struct Word: Sendable, Equatable {
+        public struct Word: Equatable {
 
             public let bits: UInt
 
@@ -18,4 +18,6 @@
             }
         }
     }
+
+    extension __StackAtomic.Word: Swift.Hashable where Element: Swift.Hashable {}
 #endif

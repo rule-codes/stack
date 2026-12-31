@@ -37,4 +37,7 @@
             return element
         }
     }
+
+    extension __StackAtomic.Chain: Swift.Equatable where Element: Swift.Equatable {}
+    extension __StackAtomic.Chain: Swift.Hashable where Element: Swift.Hashable {}
 #endif
